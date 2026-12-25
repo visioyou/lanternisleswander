@@ -34,14 +34,23 @@ mend one heart each the first time you talk with them.
 - **Enter** — start
 - **Touch** — left joystick to move, SPRINT and TALK buttons
 
+## Structure
+
+- `main.ts` — Node 22 entry program (standard library only)
+- `game/index.html` — the whole game, one static file, no network access
+- `vendor/makefun-game.ts` — vendored make.fun dossier library (unchanged)
+- `screenshots/` — start, gameplay and win renders of the game
+
 ## Run
 
 ```sh
-python3 main.py
+MAKEFUN_OUTPUT_DIR=out node main.ts
 ```
 
-This writes `index.html` into `$MAKEFUN_OUTPUT_DIR` (or `/output` if unset).
-Open that file in any browser to play — it needs no network access.
+This copies `game/` and `screenshots/` into `out/` (or `/output` when
+`MAKEFUN_OUTPUT_DIR` is unset) and writes `dossier.json` beside them.
+To just play, open `game/index.html` in any browser — it needs no network
+access. Screenshot modes: `game/index.html?shot=start|play|win`.
 
 ## License
 
